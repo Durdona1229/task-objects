@@ -8,6 +8,14 @@
   Объект после манипуляций следует вернуть в качестве результата работы функции.
 */
 export function personUpdate(data) {
+    if (data.gender === 'female') {
+        delete data.age;
+    } else if (data.gender === 'male') {
+        if (data.income === undefined) {
+            data.income = 100000;
+        }
+    }
+    return data;
 }
 
 /*
@@ -15,6 +23,18 @@ export function personUpdate(data) {
   Верните список названий этих полей в алфавитном порядке в виде массива строк.
 */
 export function objectFieldsList(obj1, obj2, obj3) {
+    // Получаем ключи каждого объекта и объединяем их в один массив
+    const allKeys = [
+        ...Object.keys(obj1),
+        ...Object.keys(obj2),
+        ...Object.keys(obj3),
+    ];
+
+    // Set оставляет только уникальные значения (убирает дубликаты)
+    const uniqueKeys = [...new Set(allKeys)];
+
+    // Сортируем по алфавиту и возвращаем
+    return uniqueKeys.sort();
 }
 
 /*
@@ -23,4 +43,17 @@ export function objectFieldsList(obj1, obj2, obj3) {
   Количество клонов - count.
 */
 export function objectClone(obj, count) {
+    const clones = [];
+
+    for (let i = 0; i < count; i++) {
+        // structuredClone создает глубокую копию (решает проблему с вложенными объектами)
+        const copy = structuredClone(obj);
+
+        // Добавляем id (порядковый номер)
+        copy.id = i;
+
+        clones.push(copy);
+    }
+
+    return clones;
 }
